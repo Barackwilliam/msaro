@@ -41,11 +41,11 @@ DEBUG = env_bool("DJANGO_DEBUG", False)
 
 ALLOWED_HOSTS = [h.strip() for h in env(
     "DJANGO_ALLOWED_HOSTS",
-    "localhost,127.0.0.1,.onrender.com,msaroguidetanzania.com,www.msaroguidetanzania.com",
+    "localhost,127.0.0.1,.onrender.com,mussaguidetanzania.com,www.mussaguidetanzania.com",
 ).split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in env(
     "DJANGO_CSRF_TRUSTED_ORIGINS",
-    "https://*.onrender.com,https://msaroguidetanzania.com,https://www.msaroguidetanzania.com",
+    "https://*.onrender.com,https://mussaguidetanzania.com,https://www.mussaguidetanzania.com",
 ).split(",") if o.strip()]
 
 INSTALLED_APPS = [
