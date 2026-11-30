@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* ---------- Customer details form before WhatsApp ----------
    Every wa.me link on the site (buttons, nav, footer, floating menu) first opens
-   a short details form; WhatsApp opens only after it is filled in. */
+   a two-step details form; WhatsApp opens only after it is filled in. */
 document.addEventListener('DOMContentLoaded', function () {
   const modalEl = document.getElementById('waLeadModal');
   const form = document.getElementById('waLeadForm');
@@ -384,15 +384,81 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const SITE = window.SITE_CONFIG || {};
   const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-  const errorBox = document.getElementById('waLeadError');
   const tripSelect = document.getElementById('wl-trip');
+  const peopleInput = document.getElementById('wl-people');
+  const panels = form.querySelectorAll('.wl-step');
+  const btnBack = form.querySelector('.wl-back');
+  const btnNext = form.querySelector('.wl-next');
+  const btnSend = form.querySelector('.wl-send');
+  const stepLabel = form.querySelector('.wl-step-label');
+  const bar = form.querySelector('.wl-bar > i');
+  const TOTAL = 2;
   const val = (id) => document.getElementById(id).value.trim();
+  let step = 1;
   let target = { number: SITE.bookingWhatsApp || SITE.whatsApp || '', intro: '' };
 
   (SITE.trips || []).forEach(function (label) {
     const opt = document.createElement('option');
     opt.textContent = label;
     tripSelect.appendChild(opt);
+  });
+
+  function setError(id, message) {
+    const input = document.getElementById(id);
+    const box = form.querySelector('[data-err-for="' + id + '"]');
+    input.classList.toggle('is-invalid', !!message);
+    if (box) { box.textContent = message || ''; box.classList.toggle('show', !!message); }
+  }
+  function clearErrors() { ['wl-name', 'wl-phone', 'wl-email', 'wl-people'].forEach(function (id) { setError(id, ''); }); }
+  form.addEventListener('input', function (e) { if (e.target.id) setError(e.target.id, ''); });
+
+  function goTo(n, focus) {
+    step = n;
+    panels.forEach(function (p) { p.classList.toggle('is-active', Number(p.dataset.step) === n); });
+    btnBack.hidden = n === 1;
+    btnNext.hidden = n === TOTAL;
+    btnSend.hidden = n !== TOTAL;
+    stepLabel.textContent = 'Step ' + n + ' of ' + TOTAL;
+    bar.style.width = (n / TOTAL * 100) + '%';
+    if (focus !== false) {
+      const f = form.querySelector('.wl-step.is-active .form-control');
+      if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 140);
+    }
+  }
+
+  function validateStep1() {
+    clearErrors();
+    let firstBad = null;
+    const fail = function (id, msg) { setError(id, msg); if (!firstBad) firstBad = id; };
+    if (val('wl-name').length < 2) fail('wl-name', 'Please enter your full name.');
+    const phone = val('wl-phone');
+    if (!phone) fail('wl-phone', 'Please enter your phone number.');
+    else if (phone.replace(/\D/g, '').length < 7 || !/^[+\d\s().-]+$/.test(phone)) fail('wl-phone', 'Enter a valid number, e.g. +255 7XX XXX XXX.');
+    const email = val('wl-email');
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail('wl-email', 'Please enter a valid email address.');
+    if (firstBad) document.getElementById(firstBad).focus();
+    return !firstBad;
+  }
+  function validateStep2() {
+    setError('wl-people', '');
+    const people = val('wl-people');
+    if (people && (!/^\d+$/.test(people) || parseInt(people, 10) < 1)) {
+      setError('wl-people', 'Enter 1 or more people.');
+      peopleInput.focus();
+      return false;
+    }
+    return true;
+  }
+
+  btnNext.addEventListener('click', function () { if (validateStep1()) goTo(2); });
+  btnBack.addEventListener('click', function () { goTo(1); });
+  form.querySelector('.wl-plus').addEventListener('click', function () {
+    peopleInput.value = (parseInt(peopleInput.value, 10) || 0) + 1; setError('wl-people', '');
+  });
+  form.querySelector('.wl-minus').addEventListener('click', function () {
+    const v = parseInt(peopleInput.value, 10) || 0;
+    if (v > 0) peopleInput.value = Math.max(1, v - 1);
+    setError('wl-people', '');
   });
 
   document.addEventListener('click', function (e) {
@@ -405,25 +471,25 @@ document.addEventListener('DOMContentLoaded', function () {
       number: url.pathname.replace(/\D/g, ''),
       intro: url.searchParams.get('text') || ''
     };
-    errorBox.classList.add('d-none');
+    clearErrors();
+    goTo(1, false);
     modal.show();
   }, true);
 
+  modalEl.addEventListener('shown.bs.modal', function () {
+    const first = document.getElementById('wl-name');
+    if (step === 1 && first && !first.value) first.focus({ preventScroll: true });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (step === 1) { if (validateStep1()) goTo(2); return; }   // Enter key on step 1 = continue
+    if (!validateStep1()) { goTo(1); return; }
+    if (!validateStep2()) return;
+
     const name = val('wl-name');
     const phone = val('wl-phone');
-    if (!name || !phone) {
-      errorBox.textContent = 'Please enter your name and phone number.';
-      errorBox.classList.remove('d-none');
-      return;
-    }
     const email = val('wl-email');
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      errorBox.textContent = 'Please enter a valid email address.';
-      errorBox.classList.remove('d-none');
-      return;
-    }
     const country = val('wl-country');
     const trip = tripSelect.value;
     const dates = val('wl-dates');
@@ -453,5 +519,7 @@ document.addEventListener('DOMContentLoaded', function () {
     window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank');
     modal.hide();
     form.reset();
+    clearErrors();
+    goTo(1, false);
   });
 });

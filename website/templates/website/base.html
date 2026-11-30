@@ -223,32 +223,107 @@ function googleTranslateElementInit() {
 </footer>
 
 <!-- Customer details form shown before any WhatsApp chat opens -->
-<div class="modal fade" id="waLeadModal" tabindex="-1" aria-labelledby="waLeadTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content">
-      <form id="waLeadForm" novalidate>
-        <div class="modal-header">
-          <h5 class="modal-title" id="waLeadTitle"><i class="fa-brands fa-whatsapp text-success me-2"></i>Tell us about you first</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p class="text-muted small mb-3">Fill in your details and we will open WhatsApp with your message ready to send.</p>
-          <div class="row g-3">
-            <div class="col-md-6"><label class="form-label small text-muted" for="wl-name">Full name *</label><input class="form-control" id="wl-name" type="text" required autocomplete="name"></div>
-            <div class="col-md-6"><label class="form-label small text-muted" for="wl-phone">Phone / WhatsApp *</label><input class="form-control" id="wl-phone" type="tel" required autocomplete="tel" placeholder="+255 ..."></div>
-            <div class="col-md-6"><label class="form-label small text-muted" for="wl-email">Email</label><input class="form-control" id="wl-email" type="email" autocomplete="email"></div>
-            <div class="col-md-6"><label class="form-label small text-muted" for="wl-country">Nationality / Country</label><input class="form-control" id="wl-country" type="text" autocomplete="country-name"></div>
-            <div class="col-12"><label class="form-label small text-muted" for="wl-trip">Trip you are interested in</label><select class="form-control" id="wl-trip"><option value="">Not sure yet</option></select></div>
-            <div class="col-md-6"><label class="form-label small text-muted" for="wl-dates">Preferred start date</label><input class="form-control" id="wl-dates" type="text" placeholder="e.g. 15 January 2027"></div>
-            <div class="col-md-6"><label class="form-label small text-muted" for="wl-people">Number of people</label><input class="form-control" id="wl-people" type="number" min="1"></div>
-            <div class="col-12"><label class="form-label small text-muted" for="wl-message">Your message</label><textarea class="form-control" id="wl-message" rows="3"></textarea></div>
+<div class="modal fade wa-lead" id="waLeadModal" tabindex="-1" aria-labelledby="waLeadTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
+    <div class="modal-content wa-lead-content">
+      <button type="button" class="wl-close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <form id="waLeadForm" class="wl-layout" novalidate>
+
+        <aside class="wl-side" aria-hidden="true">
+          <div class="wl-stars"></div>
+          <div class="wl-side-top">
+            <span class="wl-brand">{{ site.site_name }}</span>
+            <h2 class="wl-hero">Your Tanzania adventure starts here</h2>
+            <p class="wl-hero-sub">Tell us a little about you and chat with your guide on WhatsApp.</p>
+            <ul class="wl-perks">
+              <li><i class="bi bi-patch-check-fill"></i><span><b>No middlemen</b>Book directly with your guide</span></li>
+              <li><i class="bi bi-chat-heart-fill"></i><span><b>Personal reply</b>Straight to WhatsApp, no sign-up</span></li>
+              <li><i class="bi bi-shield-lock-fill"></i><span><b>Private</b>Your details are not stored</span></li>
+            </ul>
           </div>
-          <div class="text-danger small mt-3 d-none" id="waLeadError"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-coral"><i class="fa-brands fa-whatsapp me-2"></i>Continue to WhatsApp</button>
-        </div>
+          <svg class="wl-scene" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="wlGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+              <linearGradient id="wlSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient>
+            </defs>
+            <circle class="wl-glow" cx="200" cy="170" r="120" fill="url(#wlGlow)"/>
+            <circle cx="200" cy="168" r="40" fill="url(#wlSun)"/>
+            <path d="M0 260V176L58 126l46 38 60-70 58 56 60-44 62 52 56-34V260Z" fill="#3a1b6b" opacity=".85"/>
+            <path d="M-10 260V196l92-40 52-52h20l26-18h38l26 18h22l40 52 92 40V260Z" fill="#1d0f45"/>
+            <path d="M134 104l20-0 26-18h38l26 18h22l-24 8-14-6-18 10-14-8-16 8-14-6-14 6z" fill="#f4f1ff" opacity=".92"/>
+            <path d="M0 260v-40q100-26 200 0t200-8v48Z" fill="#12082c"/>
+            <g fill="#12082c" stroke="#12082c" stroke-linecap="round"><path d="M322 226v-26m0 12l-14-10m14 10l14-10" stroke-width="3.5" fill="none"/><ellipse cx="322" cy="196" rx="36" ry="8" stroke="none"/><ellipse cx="302" cy="201" rx="18" ry="5" stroke="none"/></g>
+            <path d="M0 260v-18q120-18 240 0t160-6v24Z" fill="#0b051f"/>
+          </svg>
+        </aside>
+
+        <section class="wl-main">
+          <div class="wl-progress">
+            <span class="wl-step-label">Step 1 of 2</span>
+            <div class="wl-bar"><i></i></div>
+          </div>
+
+          <div class="wl-step is-active" data-step="1">
+            <h3 class="wl-title" id="waLeadTitle">Let&rsquo;s start with you</h3>
+            <p class="wl-sub">So your guide knows who to reply to.</p>
+            <div class="row g-3">
+              <div class="col-12 wl-field">
+                <label for="wl-name">Full name <b>*</b></label>
+                <div class="wl-input"><i class="bi bi-person-fill"></i><input class="form-control" id="wl-name" type="text" required autocomplete="name" placeholder="e.g. Anna Schmidt"></div>
+                <small class="wl-error" data-err-for="wl-name"></small>
+              </div>
+              <div class="col-12 wl-field">
+                <label for="wl-phone">Phone / WhatsApp <b>*</b></label>
+                <div class="wl-input"><i class="bi bi-telephone-fill"></i><input class="form-control" id="wl-phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+255 7XX XXX XXX"></div>
+                <small class="wl-error" data-err-for="wl-phone"></small>
+              </div>
+              <div class="col-sm-6 wl-field">
+                <label for="wl-email">Email <em>optional</em></label>
+                <div class="wl-input"><i class="bi bi-envelope-fill"></i><input class="form-control" id="wl-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+                <small class="wl-error" data-err-for="wl-email"></small>
+              </div>
+              <div class="col-sm-6 wl-field">
+                <label for="wl-country">Country <em>optional</em></label>
+                <div class="wl-input"><i class="bi bi-globe-europe-africa"></i><input class="form-control" id="wl-country" type="text" autocomplete="country-name" placeholder="e.g. Kenya, Germany"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-step" data-step="2">
+            <h3 class="wl-title">Tell us about your trip</h3>
+            <p class="wl-sub">Rough ideas are fine &mdash; we&rsquo;ll help with the rest.</p>
+            <div class="row g-3">
+              <div class="col-12 wl-field">
+                <label for="wl-trip">Trip you are interested in</label>
+                <div class="wl-input wl-select"><i class="bi bi-compass-fill"></i><select class="form-control" id="wl-trip"><option value="">Not sure yet &mdash; help me choose</option></select></div>
+              </div>
+              <div class="col-sm-7 wl-field">
+                <label for="wl-dates">Preferred start date</label>
+                <div class="wl-input"><i class="bi bi-calendar2-event-fill"></i><input class="form-control" id="wl-dates" type="text" placeholder="e.g. 15 January 2027"></div>
+              </div>
+              <div class="col-sm-5 wl-field">
+                <label for="wl-people">People</label>
+                <div class="wl-stepper">
+                  <button type="button" class="wl-minus" aria-label="Fewer people"><i class="bi bi-dash-lg"></i></button>
+                  <input class="form-control" id="wl-people" type="number" min="1" inputmode="numeric" placeholder="2">
+                  <button type="button" class="wl-plus" aria-label="More people"><i class="bi bi-plus-lg"></i></button>
+                </div>
+                <small class="wl-error" data-err-for="wl-people"></small>
+              </div>
+              <div class="col-12 wl-field">
+                <label for="wl-message">Your message <em>optional</em></label>
+                <div class="wl-input wl-area"><i class="bi bi-chat-left-text-fill"></i><textarea class="form-control" id="wl-message" rows="3" placeholder="Fitness level, questions, special wishes&hellip;"></textarea></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-actions">
+            <button type="button" class="wl-btn wl-back" aria-label="Back" hidden><i class="bi bi-arrow-left"></i><span class="wl-back-text">Back</span></button>
+            <button type="button" class="wl-btn wl-next">Continue<i class="bi bi-arrow-right"></i></button>
+            <button type="submit" class="wl-btn wl-send" hidden><i class="fa-brands fa-whatsapp"></i><span>Send on WhatsApp</span></button>
+          </div>
+          <p class="wl-note"><i class="bi bi-lock-fill"></i>Fields marked * are required. Your details go straight into the WhatsApp chat.</p>
+        </section>
       </form>
     </div>
   </div>
