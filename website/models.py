@@ -71,10 +71,10 @@ class WithImage(models.Model):
 # Site-wide settings (one row)
 # --------------------------------------------------------------------------
 class SiteSettings(models.Model):
-    site_name = models.CharField(max_length=120, default="Msaro Guide Tanzania")
-    site_url = models.URLField("Live site address", default="https://www.msaroguidetanzania.com",
+    site_name = models.CharField(max_length=120, default="Mussa Guide Tanzania")
+    site_url = models.URLField("Live site address", default="https://www.mussaguidetanzania.com",
                                help_text="Used for canonical links and social-media previews.")
-    brand_name = models.CharField("Logo text (bold)", max_length=60, default="Msaro Guide")
+    brand_name = models.CharField("Logo text (bold)", max_length=60, default="Mussa Guide")
     brand_sub = models.CharField("Logo text (small)", max_length=60, default="Tanzania")
     brand_mark = models.CharField("Logo initials", max_length=4, default="MG",
                                   help_text="Shown while the logo image loads, or if there is none.")
@@ -85,7 +85,7 @@ class SiteSettings(models.Model):
 
     address = models.CharField(max_length=200, default="Arusha, Mianzini, Tanzania")
     hours = models.CharField("Opening hours", max_length=100, default="Open 24 Hours")
-    email = models.EmailField(default="info@msaroguidetanzania.com")
+    email = models.EmailField(default="info@mussaguidetanzania.com")
     phone_display = models.CharField("Phone (as shown)", max_length=40, default="+255 749 235 394")
     phone_link = models.CharField("Phone (for tap-to-call)", max_length=40, default="+255749235394",
                                   help_text="International format without spaces, e.g. +255749235394")
@@ -95,7 +95,7 @@ class SiteSettings(models.Model):
     whatsapp2_display = models.CharField("Second WhatsApp (as shown)", max_length=40, blank=True, default="0795 852 413")
     whatsapp2_number = models.CharField("Second WhatsApp number", max_length=20, blank=True, default="255795852413")
     whatsapp_message = models.CharField("Floating WhatsApp button message", max_length=300,
-                                        default="Hello Msaro Guide Tanzania, I'd like to know more about your tours.")
+                                        default="Hello Mussa Guide Tanzania, I'd like to know more about your tours.")
     whatsapp_menu_title = models.CharField("Floating WhatsApp menu title", max_length=120,
                                            default="Chat on WhatsApp — choose a number")
     booking_whatsapp_number = models.CharField(
@@ -107,13 +107,13 @@ class SiteSettings(models.Model):
     map_embed_url = models.URLField("Google Maps embed link", max_length=1000, blank=True,
                                     help_text="Google Maps → Share → Embed a map → copy the src=\"…\" address.")
     facebook_url = models.URLField(blank=True, default="https://www.facebook.com/share/1CoySG7f4M/")
-    instagram_url = models.URLField(blank=True, default="https://www.instagram.com/msaroguidetanzania")
+    instagram_url = models.URLField(blank=True, default="https://www.instagram.com/mussaguidetanzania")
 
     hero_typed_strings = models.TextField(
         "Homepage rotating lines", blank=True,
         help_text="One line per sentence shown under the homepage headline.")
 
-    seo_author = models.CharField(max_length=120, default="Msaro Guide Tanzania")
+    seo_author = models.CharField(max_length=120, default="Mussa Guide Tanzania")
     seo_theme_color = models.CharField(max_length=20, default="#14213d")
     seo_geo_region = models.CharField(max_length=20, default="TZ-01")
     seo_geo_placename = models.CharField(max_length=100, default="Arusha, Tanzania")

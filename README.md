@@ -1,4 +1,4 @@
-# Msaro Guide Tanzania — website
+# Mussa Guide Tanzania — website
 
 A Django site. Everything you see on the pages (texts, phone numbers, photos,
 packages, itineraries, guides, FAQs, reviews, SEO titles) lives in the database
@@ -44,7 +44,7 @@ Change the `order` number to move an item up or down.
    ```
    python manage.py createsuperuser
    ```
-5. Point `msaroguidetanzania.com` / `www.msaroguidetanzania.com` to the Render service
+5. Point `mussaguidetanzania.com` / `www.mussaguidetanzania.com` to the Render service
    (Render → Settings → Custom Domains).
 
 ## Run on your computer

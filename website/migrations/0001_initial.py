@@ -943,12 +943,12 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "site_name",
-                    models.CharField(default="Msaro Guide Tanzania", max_length=120),
+                    models.CharField(default="Mussa Guide Tanzania", max_length=120),
                 ),
                 (
                     "site_url",
                     models.URLField(
-                        default="https://www.msaroguidetanzania.com",
+                        default="https://www.mussaguidetanzania.com",
                         help_text="Used for canonical links and social-media previews.",
                         verbose_name="Live site address",
                     ),
@@ -956,7 +956,7 @@ class Migration(migrations.Migration):
                 (
                     "brand_name",
                     models.CharField(
-                        default="Msaro Guide",
+                        default="Mussa Guide",
                         max_length=60,
                         verbose_name="Logo text (bold)",
                     ),
@@ -1011,7 +1011,7 @@ class Migration(migrations.Migration):
                 (
                     "email",
                     models.EmailField(
-                        default="info@msaroguidetanzania.com", max_length=254
+                        default="info@mussaguidetanzania.com", max_length=254
                     ),
                 ),
                 (
@@ -1069,7 +1069,7 @@ class Migration(migrations.Migration):
                 (
                     "whatsapp_message",
                     models.CharField(
-                        default="Hello Msaro Guide Tanzania, I'd like to know more about your tours.",
+                        default="Hello Mussa Guide Tanzania, I'd like to know more about your tours.",
                         max_length=300,
                         verbose_name="Floating WhatsApp button message",
                     ),
@@ -1119,7 +1119,7 @@ class Migration(migrations.Migration):
                     "instagram_url",
                     models.URLField(
                         blank=True,
-                        default="https://www.instagram.com/msaroguidetanzania",
+                        default="https://www.instagram.com/mussaguidetanzania",
                     ),
                 ),
                 (
@@ -1132,7 +1132,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "seo_author",
-                    models.CharField(default="Msaro Guide Tanzania", max_length=120),
+                    models.CharField(default="Mussa Guide Tanzania", max_length=120),
                 ),
                 ("seo_theme_color", models.CharField(default="#14213d", max_length=20)),
                 ("seo_geo_region", models.CharField(default="TZ-01", max_length=20)),

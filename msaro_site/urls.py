@@ -5,8 +5,8 @@ from django.urls import path
 
 from website import views
 
-admin.site.site_header = "Msaro Guide Tanzania — Website Admin"
-admin.site.site_title = "Msaro Guide Admin"
+admin.site.site_header = "Mussa Guide Tanzania — Website Admin"
+admin.site.site_title = "Mussa Guide Admin"
 admin.site.index_title = "Edit your website"
 
 # The old static site used addresses like /about.html; they are kept exactly

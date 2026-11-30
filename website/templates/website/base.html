@@ -222,6 +222,38 @@ function googleTranslateElementInit() {
   </div>
 </footer>
 
+<!-- Customer details form shown before any WhatsApp chat opens -->
+<div class="modal fade" id="waLeadModal" tabindex="-1" aria-labelledby="waLeadTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <form id="waLeadForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="waLeadTitle"><i class="fa-brands fa-whatsapp text-success me-2"></i>Tell us about you first</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-3">Fill in your details and we will open WhatsApp with your message ready to send.</p>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label small text-muted" for="wl-name">Full name *</label><input class="form-control" id="wl-name" type="text" required autocomplete="name"></div>
+            <div class="col-md-6"><label class="form-label small text-muted" for="wl-phone">Phone / WhatsApp *</label><input class="form-control" id="wl-phone" type="tel" required autocomplete="tel" placeholder="+255 ..."></div>
+            <div class="col-md-6"><label class="form-label small text-muted" for="wl-email">Email</label><input class="form-control" id="wl-email" type="email" autocomplete="email"></div>
+            <div class="col-md-6"><label class="form-label small text-muted" for="wl-country">Nationality / Country</label><input class="form-control" id="wl-country" type="text" autocomplete="country-name"></div>
+            <div class="col-12"><label class="form-label small text-muted" for="wl-trip">Trip you are interested in</label><select class="form-control" id="wl-trip"><option value="">Not sure yet</option></select></div>
+            <div class="col-md-6"><label class="form-label small text-muted" for="wl-dates">Preferred start date</label><input class="form-control" id="wl-dates" type="text" placeholder="e.g. 15 January 2027"></div>
+            <div class="col-md-6"><label class="form-label small text-muted" for="wl-people">Number of people</label><input class="form-control" id="wl-people" type="number" min="1"></div>
+            <div class="col-12"><label class="form-label small text-muted" for="wl-message">Your message</label><textarea class="form-control" id="wl-message" rows="3"></textarea></div>
+          </div>
+          <div class="text-danger small mt-3 d-none" id="waLeadError"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-coral"><i class="fa-brands fa-whatsapp me-2"></i>Continue to WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 <div class="wa-float-wrap" id="waFloatWrap">
   <div class="wa-menu" id="waMenu">
     <span class="wa-menu-title">{{ site.whatsapp_menu_title }}</span>

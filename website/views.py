@@ -70,6 +70,7 @@ def page(request, page="home"):
             "pembaWhatsApp": site.pemba_whatsapp_number,
             "whatsApp": site.whatsapp_number,
             "pembaTrips": list(TripOption.objects.filter(group__icontains="pemba").values_list("label", flat=True)),
+            "trips": list(TripOption.objects.values_list("label", flat=True)),
         },
     }
 

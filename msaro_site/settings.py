@@ -1,5 +1,5 @@
 """
-Django settings for the Msaro Guide Tanzania website.
+Django settings for the Mussa Guide Tanzania website.
 
 Everything that differs between your computer and the live server comes from
 environment variables (see .env.example):

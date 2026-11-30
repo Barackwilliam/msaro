@@ -1,4 +1,4 @@
-// MSARO GUIDE TANZANIA — Site Scripts
+// MUSSA GUIDE TANZANIA — Site Scripts
 // Editable values (rotating homepage text, WhatsApp numbers…) come from the
 // Django admin via window.SITE_CONFIG; the literals below are only fallbacks.
 var SITE = window.SITE_CONFIG || {};
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (budget) text += `Budget Range: ${budget}\n`;
       if (message) text += `Notes: ${message}\n`;
       text += '----------------------\n';
-      text += 'Sent from the ' + (SITE.siteName || 'Msaro Guide Tanzania') + ' website.';
+      text += 'Sent from the ' + (SITE.siteName || 'Mussa Guide Tanzania') + ' website.';
 
       const targetNumber = PEMBA_TRIPS.includes(trip) ? MASUD_WA : MUSSA_WA;
       const url = 'https://wa.me/' + targetNumber + '?text=' + encodeURIComponent(text);
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (dates) text += `Preferred Start Date: ${dates}\n`;
       if (message) text += `Notes: ${message}\n`;
       text += '----------------------\n';
-      text += 'Sent from the ' + (SITE.siteName || 'Msaro Guide Tanzania') + ' website.';
+      text += 'Sent from the ' + (SITE.siteName || 'Mussa Guide Tanzania') + ' website.';
 
       const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text);
       window.open(url, '_blank');
@@ -370,5 +370,88 @@ document.addEventListener('DOMContentLoaded', function () {
   const navItems = document.querySelectorAll('.mobile-sidebar .nav-flex > *');
   navItems.forEach(function (item, i) {
     item.style.transitionDelay = (i * 0.045) + 's';
+  });
+});
+
+
+/* ---------- Customer details form before WhatsApp ----------
+   Every wa.me link on the site (buttons, nav, footer, floating menu) first opens
+   a short details form; WhatsApp opens only after it is filled in. */
+document.addEventListener('DOMContentLoaded', function () {
+  const modalEl = document.getElementById('waLeadModal');
+  const form = document.getElementById('waLeadForm');
+  if (!modalEl || !form || !window.bootstrap) return;
+
+  const SITE = window.SITE_CONFIG || {};
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  const errorBox = document.getElementById('waLeadError');
+  const tripSelect = document.getElementById('wl-trip');
+  const val = (id) => document.getElementById(id).value.trim();
+  let target = { number: SITE.bookingWhatsApp || SITE.whatsApp || '', intro: '' };
+
+  (SITE.trips || []).forEach(function (label) {
+    const opt = document.createElement('option');
+    opt.textContent = label;
+    tripSelect.appendChild(opt);
+  });
+
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!link || link.closest('#waLeadModal')) return;
+    let url;
+    try { url = new URL(link.href); } catch (err) { return; }
+    e.preventDefault();
+    target = {
+      number: url.pathname.replace(/\D/g, ''),
+      intro: url.searchParams.get('text') || ''
+    };
+    errorBox.classList.add('d-none');
+    modal.show();
+  }, true);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = val('wl-name');
+    const phone = val('wl-phone');
+    if (!name || !phone) {
+      errorBox.textContent = 'Please enter your name and phone number.';
+      errorBox.classList.remove('d-none');
+      return;
+    }
+    const email = val('wl-email');
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      errorBox.textContent = 'Please enter a valid email address.';
+      errorBox.classList.remove('d-none');
+      return;
+    }
+    const country = val('wl-country');
+    const trip = tripSelect.value;
+    const dates = val('wl-dates');
+    const people = val('wl-people');
+    const message = val('wl-message');
+
+    let text = (target.intro || 'Hello! I would like to know more about your tours.') + '\n\n';
+    text += 'MY DETAILS\n----------------------\n';
+    text += 'Name: ' + name + '\n';
+    text += 'Phone/WhatsApp: ' + phone + '\n';
+    if (email) text += 'Email: ' + email + '\n';
+    if (country) text += 'Nationality: ' + country + '\n';
+    if (trip) text += 'Trip: ' + trip + '\n';
+    if (dates) text += 'Preferred Start Date: ' + dates + '\n';
+    if (people) text += 'Number of People: ' + people + '\n';
+    if (message) text += 'Notes: ' + message + '\n';
+    text += '----------------------\n';
+    text += 'Sent from the ' + (SITE.siteName || 'Mussa Guide Tanzania') + ' website.';
+
+    // Pemba trips go to the Pemba number, unless the visitor picked a specific number.
+    let number = target.number;
+    const pemba = SITE.pembaTrips || [];
+    if (trip && pemba.indexOf(trip) !== -1 && number === SITE.whatsApp) {
+      number = SITE.pembaWhatsApp || number;
+    }
+
+    window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank');
+    modal.hide();
+    form.reset();
   });
 });

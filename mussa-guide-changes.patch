@@ -1,0 +1,709 @@
+diff --git a/.env.example b/.env.example
+index d8cbf39..994df44 100644
+--- a/.env.example
++++ b/.env.example
+@@ -1,7 +1,7 @@
+ # Copy to .env for local work, or set these on Render (Environment tab).
+ DJANGO_SECRET_KEY=change-me-to-a-long-random-string
+ DJANGO_DEBUG=0
+-# DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,.onrender.com,msaroguidetanzania.com,www.msaroguidetanzania.com
++# DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,.onrender.com,mussaguidetanzania.com,www.mussaguidetanzania.com
+ 
+ # Supabase -> Project Settings -> Database -> Connection string -> "Session pooler"
+ DATABASE_URL=postgresql://postgres.YOUR_REF:YOUR_DB_PASSWORD@aws-0-YOUR-REGION.pooler.supabase.com:5432/postgres
+diff --git a/README.md b/README.md
+index c67b2ad..09fc232 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+-# Msaro Guide Tanzania — website
++# Mussa Guide Tanzania — website
+ 
+ A Django site. Everything you see on the pages (texts, phone numbers, photos,
+ packages, itineraries, guides, FAQs, reviews, SEO titles) lives in the database
+@@ -44,7 +44,7 @@ Change the `order` number to move an item up or down.
+    ```
+    python manage.py createsuperuser
+    ```
+-5. Point `msaroguidetanzania.com` / `www.msaroguidetanzania.com` to the Render service
++5. Point `mussaguidetanzania.com` / `www.mussaguidetanzania.com` to the Render service
+    (Render → Settings → Custom Domains).
+ 
+ ## Run on your computer
+diff --git a/msaro_site/settings.py b/msaro_site/settings.py
+index d781b08..a866bfb 100644
+--- a/msaro_site/settings.py
++++ b/msaro_site/settings.py
+@@ -1,5 +1,5 @@
+ """
+-Django settings for the Msaro Guide Tanzania website.
++Django settings for the Mussa Guide Tanzania website.
+ 
+ Everything that differs between your computer and the live server comes from
+ environment variables (see .env.example):
+diff --git a/msaro_site/urls.py b/msaro_site/urls.py
+index 365cbce..8df8c79 100644
+--- a/msaro_site/urls.py
++++ b/msaro_site/urls.py
+@@ -5,8 +5,8 @@ from django.urls import path
+ 
+ from website import views
+ 
+-admin.site.site_header = "Msaro Guide Tanzania — Website Admin"
+-admin.site.site_title = "Msaro Guide Admin"
++admin.site.site_header = "Mussa Guide Tanzania — Website Admin"
++admin.site.site_title = "Mussa Guide Admin"
+ admin.site.index_title = "Edit your website"
+ 
+ # The old static site used addresses like /about.html; they are kept exactly
+diff --git a/public/robots.txt b/public/robots.txt
+index 5dd68ac..fceff3e 100644
+--- a/public/robots.txt
++++ b/public/robots.txt
+@@ -1,4 +1,4 @@
+ User-agent: *
+ Allow: /
+ 
+-Sitemap: https://www.msaroguidetanzania.com/sitemap.xml
++Sitemap: https://www.mussaguidetanzania.com/sitemap.xml
+diff --git a/public/sitemap.xml b/public/sitemap.xml
+index a16d8cf..1d3585c 100644
+--- a/public/sitemap.xml
++++ b/public/sitemap.xml
+@@ -1,16 +1,16 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+-  <url><loc>https://www.msaroguidetanzania.com/</loc><lastmod>2026-10-06</lastmod><priority>1.0</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/kilimanjaro.html</loc><lastmod>2026-10-06</lastmod><priority>0.9</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/safari.html</loc><lastmod>2026-10-06</lastmod><priority>0.9</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/packages.html</loc><lastmod>2026-10-06</lastmod><priority>0.9</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/about.html</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/guides.html</loc><lastmod>2026-10-06</lastmod><priority>0.7</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/certifications.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/destinations.html</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/gallery.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/why-us.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/testimonials.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/faq.html</loc><lastmod>2026-10-06</lastmod><priority>0.7</priority></url>
+-  <url><loc>https://www.msaroguidetanzania.com/contact.html</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/</loc><lastmod>2026-10-06</lastmod><priority>1.0</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/kilimanjaro.html</loc><lastmod>2026-10-06</lastmod><priority>0.9</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/safari.html</loc><lastmod>2026-10-06</lastmod><priority>0.9</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/packages.html</loc><lastmod>2026-10-06</lastmod><priority>0.9</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/about.html</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/guides.html</loc><lastmod>2026-10-06</lastmod><priority>0.7</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/certifications.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/destinations.html</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/gallery.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/why-us.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/testimonials.html</loc><lastmod>2026-10-06</lastmod><priority>0.6</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/faq.html</loc><lastmod>2026-10-06</lastmod><priority>0.7</priority></url>
++  <url><loc>https://www.mussaguidetanzania.com/contact.html</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
+ </urlset>
+diff --git a/static/js/script.js b/static/js/script.js
+index 0917c49..59b43bd 100644
+--- a/static/js/script.js
++++ b/static/js/script.js
+@@ -1,4 +1,4 @@
+-// MSARO GUIDE TANZANIA — Site Scripts
++// MUSSA GUIDE TANZANIA — Site Scripts
+ // Editable values (rotating homepage text, WhatsApp numbers…) come from the
+ // Django admin via window.SITE_CONFIG; the literals below are only fallbacks.
+ var SITE = window.SITE_CONFIG || {};
+@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
+       if (budget) text += `Budget Range: ${budget}\n`;
+       if (message) text += `Notes: ${message}\n`;
+       text += '----------------------\n';
+-      text += 'Sent from the ' + (SITE.siteName || 'Msaro Guide Tanzania') + ' website.';
++      text += 'Sent from the ' + (SITE.siteName || 'Mussa Guide Tanzania') + ' website.';
+ 
+       const targetNumber = PEMBA_TRIPS.includes(trip) ? MASUD_WA : MUSSA_WA;
+       const url = 'https://wa.me/' + targetNumber + '?text=' + encodeURIComponent(text);
+@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function () {
+       if (dates) text += `Preferred Start Date: ${dates}\n`;
+       if (message) text += `Notes: ${message}\n`;
+       text += '----------------------\n';
+-      text += 'Sent from the ' + (SITE.siteName || 'Msaro Guide Tanzania') + ' website.';
++      text += 'Sent from the ' + (SITE.siteName || 'Mussa Guide Tanzania') + ' website.';
+ 
+       const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text);
+       window.open(url, '_blank');
+@@ -372,3 +372,86 @@ document.addEventListener('DOMContentLoaded', function () {
+     item.style.transitionDelay = (i * 0.045) + 's';
+   });
+ });
++
++
++/* ---------- Customer details form before WhatsApp ----------
++   Every wa.me link on the site (buttons, nav, footer, floating menu) first opens
++   a short details form; WhatsApp opens only after it is filled in. */
++document.addEventListener('DOMContentLoaded', function () {
++  const modalEl = document.getElementById('waLeadModal');
++  const form = document.getElementById('waLeadForm');
++  if (!modalEl || !form || !window.bootstrap) return;
++
++  const SITE = window.SITE_CONFIG || {};
++  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
++  const errorBox = document.getElementById('waLeadError');
++  const tripSelect = document.getElementById('wl-trip');
++  const val = (id) => document.getElementById(id).value.trim();
++  let target = { number: SITE.bookingWhatsApp || SITE.whatsApp || '', intro: '' };
++
++  (SITE.trips || []).forEach(function (label) {
++    const opt = document.createElement('option');
++    opt.textContent = label;
++    tripSelect.appendChild(opt);
++  });
++
++  document.addEventListener('click', function (e) {
++    const link = e.target.closest && e.target.closest('a[href*="wa.me/"]');
++    if (!link || link.closest('#waLeadModal')) return;
++    let url;
++    try { url = new URL(link.href); } catch (err) { return; }
++    e.preventDefault();
++    target = {
++      number: url.pathname.replace(/\D/g, ''),
++      intro: url.searchParams.get('text') || ''
++    };
++    errorBox.classList.add('d-none');
++    modal.show();
++  }, true);
++
++  form.addEventListener('submit', function (e) {
++    e.preventDefault();
++    const name = val('wl-name');
++    const phone = val('wl-phone');
++    if (!name || !phone) {
++      errorBox.textContent = 'Please enter your name and phone number.';
++      errorBox.classList.remove('d-none');
++      return;
++    }
++    const email = val('wl-email');
++    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
++      errorBox.textContent = 'Please enter a valid email address.';
++      errorBox.classList.remove('d-none');
++      return;
++    }
++    const country = val('wl-country');
++    const trip = tripSelect.value;
++    const dates = val('wl-dates');
++    const people = val('wl-people');
++    const message = val('wl-message');
++
++    let text = (target.intro || 'Hello! I would like to know more about your tours.') + '\n\n';
++    text += 'MY DETAILS\n----------------------\n';
++    text += 'Name: ' + name + '\n';
++    text += 'Phone/WhatsApp: ' + phone + '\n';
++    if (email) text += 'Email: ' + email + '\n';
++    if (country) text += 'Nationality: ' + country + '\n';
++    if (trip) text += 'Trip: ' + trip + '\n';
++    if (dates) text += 'Preferred Start Date: ' + dates + '\n';
++    if (people) text += 'Number of People: ' + people + '\n';
++    if (message) text += 'Notes: ' + message + '\n';
++    text += '----------------------\n';
++    text += 'Sent from the ' + (SITE.siteName || 'Mussa Guide Tanzania') + ' website.';
++
++    // Pemba trips go to the Pemba number, unless the visitor picked a specific number.
++    let number = target.number;
++    const pemba = SITE.pembaTrips || [];
++    if (trip && pemba.indexOf(trip) !== -1 && number === SITE.whatsApp) {
++      number = SITE.pembaWhatsApp || number;
++    }
++
++    window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank');
++    modal.hide();
++    form.reset();
++  });
++});
+diff --git a/website/migrations/0001_initial.py b/website/migrations/0001_initial.py
+index ddb564c..ab1597d 100644
+--- a/website/migrations/0001_initial.py
++++ b/website/migrations/0001_initial.py
+@@ -943,12 +943,12 @@ class Migration(migrations.Migration):
+                 ),
+                 (
+                     "site_name",
+-                    models.CharField(default="Msaro Guide Tanzania", max_length=120),
++                    models.CharField(default="Mussa Guide Tanzania", max_length=120),
+                 ),
+                 (
+                     "site_url",
+                     models.URLField(
+-                        default="https://www.msaroguidetanzania.com",
++                        default="https://www.mussaguidetanzania.com",
+                         help_text="Used for canonical links and social-media previews.",
+                         verbose_name="Live site address",
+                     ),
+@@ -956,7 +956,7 @@ class Migration(migrations.Migration):
+                 (
+                     "brand_name",
+                     models.CharField(
+-                        default="Msaro Guide",
++                        default="Mussa Guide",
+                         max_length=60,
+                         verbose_name="Logo text (bold)",
+                     ),
+@@ -1011,7 +1011,7 @@ class Migration(migrations.Migration):
+                 (
+                     "email",
+                     models.EmailField(
+-                        default="info@msaroguidetanzania.com", max_length=254
++                        default="info@mussaguidetanzania.com", max_length=254
+                     ),
+                 ),
+                 (
+@@ -1069,7 +1069,7 @@ class Migration(migrations.Migration):
+                 (
+                     "whatsapp_message",
+                     models.CharField(
+-                        default="Hello Msaro Guide Tanzania, I'd like to know more about your tours.",
++                        default="Hello Mussa Guide Tanzania, I'd like to know more about your tours.",
+                         max_length=300,
+                         verbose_name="Floating WhatsApp button message",
+                     ),
+@@ -1119,7 +1119,7 @@ class Migration(migrations.Migration):
+                     "instagram_url",
+                     models.URLField(
+                         blank=True,
+-                        default="https://www.instagram.com/msaroguidetanzania",
++                        default="https://www.instagram.com/mussaguidetanzania",
+                     ),
+                 ),
+                 (
+@@ -1132,7 +1132,7 @@ class Migration(migrations.Migration):
+                 ),
+                 (
+                     "seo_author",
+-                    models.CharField(default="Msaro Guide Tanzania", max_length=120),
++                    models.CharField(default="Mussa Guide Tanzania", max_length=120),
+                 ),
+                 ("seo_theme_color", models.CharField(default="#14213d", max_length=20)),
+                 ("seo_geo_region", models.CharField(default="TZ-01", max_length=20)),
+diff --git a/website/migrations/0002_rename_to_mussa_guide.py b/website/migrations/0002_rename_to_mussa_guide.py
+new file mode 100644
+index 0000000..b26e6e5
+--- /dev/null
++++ b/website/migrations/0002_rename_to_mussa_guide.py
+@@ -0,0 +1,46 @@
++"""Data migration: the company is now "Mussa Guide Tanzania" (mussaguidetanzania.com).
++
++Updates text already saved in the database (site settings, SEO, page text, structured
++data) so existing deployments don't keep showing the old name. Safe to run more than once.
++"""
++from django.db import migrations, models
++
++REPLACEMENTS = [
++    ("msaroguidetanzania", "mussaguidetanzania"),
++    ("Msaro Guide", "Mussa Guide"),
++    ("MSARO GUIDE", "MUSSA GUIDE"),
++]
++TEXT_FIELDS = (models.CharField, models.TextField)  # URLField/EmailField/SlugField are CharField subclasses
++
++
++def _swap(value):
++    for old, new in REPLACEMENTS:
++        value = value.replace(old, new)
++    return value
++
++
++def rename_brand(apps, schema_editor):
++    for model in apps.get_app_config("website").get_models():
++        fields = [
++            f.name for f in model._meta.get_fields()
++            if isinstance(f, TEXT_FIELDS) and not f.primary_key and f.concrete
++        ]
++        if not fields:
++            continue
++        for row in model.objects.all().only("pk", *fields):
++            changes = {}
++            for name in fields:
++                current = getattr(row, name)
++                if isinstance(current, str):
++                    updated = _swap(current)
++                    if updated != current:
++                        changes[name] = updated
++            if changes:
++                model.objects.filter(pk=row.pk).update(**changes)
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [("website", "0001_initial")]
++
++    operations = [migrations.RunPython(rename_brand, migrations.RunPython.noop)]
+diff --git a/website/models.py b/website/models.py
+index 1452387..36a78ac 100644
+--- a/website/models.py
++++ b/website/models.py
+@@ -71,10 +71,10 @@ class WithImage(models.Model):
+ # Site-wide settings (one row)
+ # --------------------------------------------------------------------------
+ class SiteSettings(models.Model):
+-    site_name = models.CharField(max_length=120, default="Msaro Guide Tanzania")
+-    site_url = models.URLField("Live site address", default="https://www.msaroguidetanzania.com",
++    site_name = models.CharField(max_length=120, default="Mussa Guide Tanzania")
++    site_url = models.URLField("Live site address", default="https://www.mussaguidetanzania.com",
+                                help_text="Used for canonical links and social-media previews.")
+-    brand_name = models.CharField("Logo text (bold)", max_length=60, default="Msaro Guide")
++    brand_name = models.CharField("Logo text (bold)", max_length=60, default="Mussa Guide")
+     brand_sub = models.CharField("Logo text (small)", max_length=60, default="Tanzania")
+     brand_mark = models.CharField("Logo initials", max_length=4, default="MG",
+                                   help_text="Shown while the logo image loads, or if there is none.")
+@@ -85,7 +85,7 @@ class SiteSettings(models.Model):
+ 
+     address = models.CharField(max_length=200, default="Arusha, Mianzini, Tanzania")
+     hours = models.CharField("Opening hours", max_length=100, default="Open 24 Hours")
+-    email = models.EmailField(default="info@msaroguidetanzania.com")
++    email = models.EmailField(default="info@mussaguidetanzania.com")
+     phone_display = models.CharField("Phone (as shown)", max_length=40, default="+255 749 235 394")
+     phone_link = models.CharField("Phone (for tap-to-call)", max_length=40, default="+255749235394",
+                                   help_text="International format without spaces, e.g. +255749235394")
+@@ -95,7 +95,7 @@ class SiteSettings(models.Model):
+     whatsapp2_display = models.CharField("Second WhatsApp (as shown)", max_length=40, blank=True, default="0795 852 413")
+     whatsapp2_number = models.CharField("Second WhatsApp number", max_length=20, blank=True, default="255795852413")
+     whatsapp_message = models.CharField("Floating WhatsApp button message", max_length=300,
+-                                        default="Hello Msaro Guide Tanzania, I'd like to know more about your tours.")
++                                        default="Hello Mussa Guide Tanzania, I'd like to know more about your tours.")
+     whatsapp_menu_title = models.CharField("Floating WhatsApp menu title", max_length=120,
+                                            default="Chat on WhatsApp — choose a number")
+     booking_whatsapp_number = models.CharField(
+@@ -107,13 +107,13 @@ class SiteSettings(models.Model):
+     map_embed_url = models.URLField("Google Maps embed link", max_length=1000, blank=True,
+                                     help_text="Google Maps → Share → Embed a map → copy the src=\"…\" address.")
+     facebook_url = models.URLField(blank=True, default="https://www.facebook.com/share/1CoySG7f4M/")
+-    instagram_url = models.URLField(blank=True, default="https://www.instagram.com/msaroguidetanzania")
++    instagram_url = models.URLField(blank=True, default="https://www.instagram.com/mussaguidetanzania")
+ 
+     hero_typed_strings = models.TextField(
+         "Homepage rotating lines", blank=True,
+         help_text="One line per sentence shown under the homepage headline.")
+ 
+-    seo_author = models.CharField(max_length=120, default="Msaro Guide Tanzania")
++    seo_author = models.CharField(max_length=120, default="Mussa Guide Tanzania")
+     seo_theme_color = models.CharField(max_length=20, default="#14213d")
+     seo_geo_region = models.CharField(max_length=20, default="TZ-01")
+     seo_geo_placename = models.CharField(max_length=100, default="Arusha, Tanzania")
+diff --git a/website/seed/site_content.json b/website/seed/site_content.json
+index 8ea8467..5551fa7 100644
+--- a/website/seed/site_content.json
++++ b/website/seed/site_content.json
+@@ -148,7 +148,7 @@
+    "page": "global",
+    "key": "global.footer.copyright",
+    "label": "Footer › Copyright",
+-   "text": "© 2026 Msaro Guide Tanzania. All rights reserved.",
++   "text": "© 2026 Mussa Guide Tanzania. All rights reserved.",
+    "is_html": false,
+    "order": 18
+   },
+@@ -253,7 +253,7 @@
+    "key": "home.003",
+    "order": 3,
+    "is_html": false,
+-   "text": " Msaro Guide Tanzania is built by a professional local guide — not a big agency — offering Kilimanjaro treks, Mount Meru climbs, Udzungwa hikes and wildlife safaris, planned and led personally from start to finish. ",
++   "text": " Mussa Guide Tanzania is built by a professional local guide — not a big agency — offering Kilimanjaro treks, Mount Meru climbs, Udzungwa hikes and wildlife safaris, planned and led personally from start to finish. ",
+    "label": "{% t 'home.002' %} › Paragraph"
+   },
+   {
+@@ -309,7 +309,7 @@
+    "key": "home.010",
+    "order": 10,
+    "is_html": false,
+-   "text": "About Msaro Guide Tanzania",
++   "text": "About Mussa Guide Tanzania",
+    "label": "Personal Guiding, Not a Travel Agency › Small label above the heading"
+   },
+   {
+@@ -325,7 +325,7 @@
+    "key": "home.012",
+    "order": 12,
+    "is_html": false,
+-   "text": " Msaro Guide Tanzania is led by Mussa Paulo Mussa, an Arusha-based certified Mountain & Safari Guide. Mussa personally plans, books and leads every Kilimanjaro climb, Meru ascent, Udzungwa trek and wildlife safari on offer. ",
++   "text": " Mussa Guide Tanzania is led by Mussa Paulo Mussa, an Arusha-based certified Mountain & Safari Guide. Mussa personally plans, books and leads every Kilimanjaro climb, Meru ascent, Udzungwa trek and wildlife safari on offer. ",
+    "label": "{% t 'home.011' %} › Paragraph"
+   },
+   {
+@@ -366,15 +366,15 @@
+    "order": 17,
+    "is_html": false,
+    "text": "Why Choose Us",
+-   "label": "Why Travel With Msaro Guide Tanzania › Small label above the heading"
++   "label": "Why Travel With Mussa Guide Tanzania › Small label above the heading"
+   },
+   {
+    "page": "home",
+    "key": "home.018",
+    "order": 18,
+    "is_html": false,
+-   "text": "Why Travel With Msaro Guide Tanzania",
+-   "label": "Why Travel With Msaro Guide Tanzania › Heading"
++   "text": "Why Travel With Mussa Guide Tanzania",
++   "label": "Why Travel With Mussa Guide Tanzania › Heading"
+   },
+   {
+    "page": "home",
+@@ -501,7 +501,7 @@
+    "key": "about.005",
+    "order": 5,
+    "is_html": false,
+-   "text": " Msaro Guide Tanzania is led by Mussa Paulo Mussa, an Arusha-based certified Mountain & Safari Guide. Mussa personally plans, books and leads every Kilimanjaro climb, Meru ascent, Udzungwa trek and wildlife safari on offer. ",
++   "text": " Mussa Guide Tanzania is led by Mussa Paulo Mussa, an Arusha-based certified Mountain & Safari Guide. Mussa personally plans, books and leads every Kilimanjaro climb, Meru ascent, Udzungwa trek and wildlife safari on offer. ",
+    "label": "{% t 'about.002' %} › Paragraph"
+   },
+   {
+@@ -598,15 +598,15 @@
+    "order": 1,
+    "is_html": false,
+    "text": "Why Choose Us",
+-   "label": "Why Travel With Msaro Guide Tanzania › Small label above the heading"
++   "label": "Why Travel With Mussa Guide Tanzania › Small label above the heading"
+   },
+   {
+    "page": "why-us",
+    "key": "why-us.002",
+    "order": 2,
+    "is_html": false,
+-   "text": "Why Travel With Msaro Guide Tanzania",
+-   "label": "Why Travel With Msaro Guide Tanzania › Main heading"
++   "text": "Why Travel With Mussa Guide Tanzania",
++   "label": "Why Travel With Mussa Guide Tanzania › Main heading"
+   },
+   {
+    "page": "why-us",
+@@ -1062,107 +1062,107 @@
+  "seo": [
+   {
+    "page": "home",
+-   "title": "Certified Kilimanjaro & Safari Guide | Msaro Guide Tanzania",
++   "title": "Certified Kilimanjaro & Safari Guide | Mussa Guide Tanzania",
+    "description": "Book directly with Mussa, a certified local guide in Arusha. Offering personal Kilimanjaro climbs, Mount Meru treks, and wildlife safaris with no middlemen.",
+-   "keywords": "certified Kilimanjaro guide, Tanzania safari guide, local guide Arusha, Kilimanjaro climb, Mount Meru trek, Serengeti safari, Ngorongoro safari, Msaro Guide Tanzania",
++   "keywords": "certified Kilimanjaro guide, Tanzania safari guide, local guide Arusha, Kilimanjaro climb, Mount Meru trek, Serengeti safari, Ngorongoro safari, Mussa Guide Tanzania",
+    "breadcrumb_name": "",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"@id\": \"https://www.msaroguidetanzania.com/#website\",\n  \"name\": \"Msaro Guide Tanzania\",\n  \"url\": \"https://www.msaroguidetanzania.com/\",\n  \"publisher\": {\n    \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n  },\n  \"inLanguage\": \"en\"\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"@id\": \"https://www.mussaguidetanzania.com/#website\",\n  \"name\": \"Mussa Guide Tanzania\",\n  \"url\": \"https://www.mussaguidetanzania.com/\",\n  \"publisher\": {\n    \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n  },\n  \"inLanguage\": \"en\"\n}\n</script>"
+   },
+   {
+    "page": "about",
+-   "title": "About Us – Local Kilimanjaro & Safari Guides in Arusha | Msaro Guide",
+-   "description": "Msaro Guide Tanzania is run by certified local guides based in Arusha, offering personal, honest Kilimanjaro treks, Mount Meru climbs and wildlife safaris.",
+-   "keywords": "about Msaro Guide Tanzania, local tour guide Arusha, certified guide Tanzania, Kilimanjaro guide, safari guide",
++   "title": "About Us – Local Kilimanjaro & Safari Guides in Arusha | Mussa Guide",
++   "description": "Mussa Guide Tanzania is run by certified local guides based in Arusha, offering personal, honest Kilimanjaro treks, Mount Meru climbs and wildlife safaris.",
++   "keywords": "about Mussa Guide Tanzania, local tour guide Arusha, certified guide Tanzania, Kilimanjaro guide, safari guide",
+    "breadcrumb_name": "About Us",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"About Us\",\n      \"item\": \"https://www.msaroguidetanzania.com/about.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"About Us\",\n      \"item\": \"https://www.mussaguidetanzania.com/about.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "guides",
+-   "title": "Meet Mussa – Certified Kilimanjaro & Safari Guide | Msaro Guide",
+-   "description": "Meet Mussa Paulo Mussa, the certified local guide in Arusha behind Msaro Guide Tanzania, leading Kilimanjaro climbs, Mount Meru treks and wildlife safaris.",
++   "title": "Meet Mussa – Certified Kilimanjaro & Safari Guide | Mussa Guide",
++   "description": "Meet Mussa Paulo Mussa, the certified local guide in Arusha behind Mussa Guide Tanzania, leading Kilimanjaro climbs, Mount Meru treks and wildlife safaris.",
+    "keywords": "Mussa Paulo Mussa, certified Kilimanjaro guide, Arusha mountain guide, Tanzania safari guide, local guide Tanzania",
+    "breadcrumb_name": "Meet Mussa",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Meet Mussa\",\n      \"item\": \"https://www.msaroguidetanzania.com/guides.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Meet Mussa\",\n      \"item\": \"https://www.mussaguidetanzania.com/guides.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "certifications",
+-   "title": "Guide Certifications & Training | Msaro Guide Tanzania",
+-   "description": "The certifications behind Msaro Guide Tanzania: certified tour guiding training and hospitality background, so your Kilimanjaro climb or safari is in safe hands.",
+-   "keywords": "certified tour guide Tanzania, licensed Kilimanjaro guide, guide certification Arusha, Msaro Guide Tanzania",
++   "title": "Guide Certifications & Training | Mussa Guide Tanzania",
++   "description": "The certifications behind Mussa Guide Tanzania: certified tour guiding training and hospitality background, so your Kilimanjaro climb or safari is in safe hands.",
++   "keywords": "certified tour guide Tanzania, licensed Kilimanjaro guide, guide certification Arusha, Mussa Guide Tanzania",
+    "breadcrumb_name": "Guide Certifications & Training",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Guide Certifications & Training\",\n      \"item\": \"https://www.msaroguidetanzania.com/certifications.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Guide Certifications & Training\",\n      \"item\": \"https://www.mussaguidetanzania.com/certifications.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "why-us",
+-   "title": "Why Book a Certified Local Guide in Tanzania | Msaro Guide",
+-   "description": "Why travellers book Msaro Guide Tanzania: a certified local guide from Arusha, direct booking with no middlemen, honest prices and personal Kilimanjaro and safari trips.",
++   "title": "Why Book a Certified Local Guide in Tanzania | Mussa Guide",
++   "description": "Why travellers book Mussa Guide Tanzania: a certified local guide from Arusha, direct booking with no middlemen, honest prices and personal Kilimanjaro and safari trips.",
+    "keywords": "why book local guide Tanzania, no middlemen safari, direct booking Kilimanjaro, certified guide Arusha",
+    "breadcrumb_name": "Why Book a Certified Local Guide in Tanzania",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Why Book a Certified Local Guide in Tanzania\",\n      \"item\": \"https://www.msaroguidetanzania.com/why-us.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Why Book a Certified Local Guide in Tanzania\",\n      \"item\": \"https://www.mussaguidetanzania.com/why-us.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "testimonials",
+-   "title": "Reviews – Kilimanjaro & Safari Travellers | Msaro Guide Tanzania",
+-   "description": "Read reviews from travellers who climbed Kilimanjaro, trekked Mount Meru and went on Tanzania wildlife safaris with certified local guide Mussa of Msaro Guide Tanzania.",
+-   "keywords": "Msaro Guide Tanzania reviews, Kilimanjaro guide reviews, Tanzania safari reviews, Arusha guide testimonials",
++   "title": "Reviews – Kilimanjaro & Safari Travellers | Mussa Guide Tanzania",
++   "description": "Read reviews from travellers who climbed Kilimanjaro, trekked Mount Meru and went on Tanzania wildlife safaris with certified local guide Mussa of Mussa Guide Tanzania.",
++   "keywords": "Mussa Guide Tanzania reviews, Kilimanjaro guide reviews, Tanzania safari reviews, Arusha guide testimonials",
+    "breadcrumb_name": "Reviews",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Reviews\",\n      \"item\": \"https://www.msaroguidetanzania.com/testimonials.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Reviews\",\n      \"item\": \"https://www.mussaguidetanzania.com/testimonials.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "faq",
+-   "title": "Kilimanjaro & Safari FAQ | Msaro Guide Tanzania",
++   "title": "Kilimanjaro & Safari FAQ | Mussa Guide Tanzania",
+    "description": "Answers to common questions about climbing Kilimanjaro (Machame, Lemosho, Marangu), Tanzania safaris, prices, packing and booking directly with a local guide.",
+    "keywords": "Kilimanjaro FAQ, Tanzania safari FAQ, best Kilimanjaro route, Kilimanjaro cost, safari booking questions",
+    "breadcrumb_name": "Kilimanjaro & Safari FAQ",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Kilimanjaro & Safari FAQ\",\n      \"item\": \"https://www.msaroguidetanzania.com/faq.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Kilimanjaro & Safari FAQ\",\n      \"item\": \"https://www.mussaguidetanzania.com/faq.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "gallery",
+-   "title": "Kilimanjaro & Safari Photo Gallery | Msaro Guide Tanzania",
+-   "description": "Photos from Kilimanjaro treks, Mount Meru climbs, Udzungwa hikes and Serengeti and Ngorongoro wildlife safaris guided by Msaro Guide Tanzania.",
++   "title": "Kilimanjaro & Safari Photo Gallery | Mussa Guide Tanzania",
++   "description": "Photos from Kilimanjaro treks, Mount Meru climbs, Udzungwa hikes and Serengeti and Ngorongoro wildlife safaris guided by Mussa Guide Tanzania.",
+    "keywords": "Kilimanjaro photos, Tanzania safari photos, Serengeti pictures, Ngorongoro photos, Mount Meru photos",
+    "breadcrumb_name": "Kilimanjaro & Safari Photo Gallery",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Kilimanjaro & Safari Photo Gallery\",\n      \"item\": \"https://www.msaroguidetanzania.com/gallery.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Kilimanjaro & Safari Photo Gallery\",\n      \"item\": \"https://www.mussaguidetanzania.com/gallery.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "destinations",
+-   "title": "Tanzania Destinations: Kilimanjaro, Serengeti & Ngorongoro | Msaro Guide",
++   "title": "Tanzania Destinations: Kilimanjaro, Serengeti & Ngorongoro | Mussa Guide",
+    "description": "Explore where we guide: Mount Kilimanjaro, Mount Meru, Udzungwa, Tarangire, Lake Manyara, the Serengeti, Ngorongoro Crater and Lake Natron in Tanzania.",
+    "keywords": "Tanzania destinations, Kilimanjaro, Mount Meru, Serengeti, Ngorongoro Crater, Tarangire, Lake Manyara, Lake Natron, Udzungwa",
+    "breadcrumb_name": "Tanzania Destinations: Kilimanjaro, Serengeti & Ngorongoro",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tanzania Destinations: Kilimanjaro, Serengeti & Ngorongoro\",\n      \"item\": \"https://www.msaroguidetanzania.com/destinations.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tanzania Destinations: Kilimanjaro, Serengeti & Ngorongoro\",\n      \"item\": \"https://www.mussaguidetanzania.com/destinations.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "contact",
+-   "title": "Contact & Book Your Kilimanjaro Climb or Safari | Msaro Guide",
+-   "description": "Contact Msaro Guide Tanzania by phone, WhatsApp or email to book your Kilimanjaro climb, Mount Meru trek or Tanzania safari directly with a certified local guide in Arusha.",
++   "title": "Contact & Book Your Kilimanjaro Climb or Safari | Mussa Guide",
++   "description": "Contact Mussa Guide Tanzania by phone, WhatsApp or email to book your Kilimanjaro climb, Mount Meru trek or Tanzania safari directly with a certified local guide in Arusha.",
+    "keywords": "book Kilimanjaro climb, contact safari guide Tanzania, Arusha guide WhatsApp, book Tanzania safari",
+    "breadcrumb_name": "Contact & Book Your Kilimanjaro Climb or Safari",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Contact & Book Your Kilimanjaro Climb or Safari\",\n      \"item\": \"https://www.msaroguidetanzania.com/contact.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Contact & Book Your Kilimanjaro Climb or Safari\",\n      \"item\": \"https://www.mussaguidetanzania.com/contact.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "packages",
+-   "title": "Tanzania Tour Packages: Kilimanjaro, Meru & Safaris | Msaro Guide",
+-   "description": "All tour packages from Msaro Guide Tanzania: Kilimanjaro routes (Machame, Lemosho, Marangu), Mount Meru, Udzungwa, Serengeti & Ngorongoro safaris, Zanzibar and more.",
++   "title": "Tanzania Tour Packages: Kilimanjaro, Meru & Safaris | Mussa Guide",
++   "description": "All tour packages from Mussa Guide Tanzania: Kilimanjaro routes (Machame, Lemosho, Marangu), Mount Meru, Udzungwa, Serengeti & Ngorongoro safaris, Zanzibar and more.",
+    "keywords": "Tanzania tour packages, Kilimanjaro packages, Mount Meru climb, Udzungwa trekking, Serengeti safari, Ngorongoro, Zanzibar tours, Arusha tours",
+    "breadcrumb_name": "Tanzania Tour Packages: Kilimanjaro, Meru & Safaris",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tanzania Tour Packages: Kilimanjaro, Meru & Safaris\",\n      \"item\": \"https://www.msaroguidetanzania.com/packages.html\"\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tanzania Tour Packages: Kilimanjaro, Meru & Safaris\",\n      \"item\": \"https://www.mussaguidetanzania.com/packages.html\"\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "kilimanjaro",
+-   "title": "Kilimanjaro Trekking Packages (Machame & Lemosho) | Msaro Guide",
++   "title": "Kilimanjaro Trekking Packages (Machame & Lemosho) | Mussa Guide",
+    "description": "Climb Kilimanjaro with a certified local guide from Arusha. Machame, Lemosho, Marangu, Rongai and Umbwe route packages with full itineraries — book direct, no middlemen.",
+    "keywords": "Kilimanjaro trekking packages, Machame route, Lemosho route, Marangu route, Rongai route, Umbwe route, climb Kilimanjaro, Kilimanjaro guide Arusha, Uhuru Peak",
+    "breadcrumb_name": "Kilimanjaro Trekking Packages (Machame & Lemosho)",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tour Packages\",\n      \"item\": \"https://www.msaroguidetanzania.com/packages.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Kilimanjaro Trekking Packages (Machame & Lemosho)\",\n      \"item\": \"https://www.msaroguidetanzania.com/kilimanjaro.html\"\n    }\n  ]\n}\n</script>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Kilimanjaro Trekking Packages: Machame, Lemosho & More\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Machame Route (6-7 days)\",\n        \"description\": \"Scenic camping route via the Barranco Wall with a high summit success rate on 7 days.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Lemosho Route (8 days)\",\n        \"description\": \"Quiet western route across the Shira Plateau with excellent acclimatization.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Marangu Route (5-6 days)\",\n        \"description\": \"The only hut-based route on Kilimanjaro, with a gentle gradient.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Rongai Route (6 days)\",\n        \"description\": \"Northern approach near the Kenyan border, drier in the rainy season.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Umbwe Route\",\n        \"description\": \"The shortest and steepest route to the summit for experienced trekkers.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tour Packages\",\n      \"item\": \"https://www.mussaguidetanzania.com/packages.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Kilimanjaro Trekking Packages (Machame & Lemosho)\",\n      \"item\": \"https://www.mussaguidetanzania.com/kilimanjaro.html\"\n    }\n  ]\n}\n</script>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Kilimanjaro Trekking Packages: Machame, Lemosho & More\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Machame Route (6-7 days)\",\n        \"description\": \"Scenic camping route via the Barranco Wall with a high summit success rate on 7 days.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Lemosho Route (8 days)\",\n        \"description\": \"Quiet western route across the Shira Plateau with excellent acclimatization.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Marangu Route (5-6 days)\",\n        \"description\": \"The only hut-based route on Kilimanjaro, with a gentle gradient.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Rongai Route (6 days)\",\n        \"description\": \"Northern approach near the Kenyan border, drier in the rainy season.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Kilimanjaro Umbwe Route\",\n        \"description\": \"The shortest and steepest route to the summit for experienced trekkers.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    }\n  ]\n}\n</script>"
+   },
+   {
+    "page": "safari",
+-   "title": "Tanzania Wildlife Safaris (Serengeti & Ngorongoro) | Msaro Guide",
++   "title": "Tanzania Wildlife Safaris (Serengeti & Ngorongoro) | Mussa Guide",
+    "description": "Private Tanzania wildlife safaris to the Serengeti, Ngorongoro Crater, Tarangire and Lake Manyara, led by a certified local guide from Arusha. 4 and 7-day itineraries.",
+    "keywords": "Tanzania wildlife safari, Serengeti safari, Ngorongoro Crater safari, Tarangire, Lake Manyara, Great Migration safari, Big Five safari, safari guide Arusha",
+    "breadcrumb_name": "Tanzania Wildlife Safaris (Serengeti & Ngorongoro)",
+-   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.msaroguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tour Packages\",\n      \"item\": \"https://www.msaroguidetanzania.com/packages.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Tanzania Wildlife Safaris (Serengeti & Ngorongoro)\",\n      \"item\": \"https://www.msaroguidetanzania.com/safari.html\"\n    }\n  ]\n}\n</script>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Tanzania Wildlife Safaris: Serengeti, Ngorongoro & Tarangire\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"4-Day Tanzania Wildlife Safari\",\n        \"description\": \"Tarangire, Lake Manyara, the Serengeti and Ngorongoro Crater in four days.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"7-Day Northern Circuit Safari\",\n        \"description\": \"More time in the Serengeti, a full Ngorongoro Crater day and Lake Natron.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Great Wildebeest Migration Safari\",\n        \"description\": \"Follow the migration herds across the Serengeti ecosystem by season.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Lake Manyara National Park Safari\",\n        \"description\": \"Tree-climbing lions, flamingos and the Rift Valley escarpment.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Mikumi National Park Safari\",\n        \"description\": \"The accessible 'mini-Serengeti' with lions, elephants and giraffes.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n        }\n      }\n    }\n  ]\n}\n</script>"
++   "extra_head": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Home\",\n      \"item\": \"https://www.mussaguidetanzania.com/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Tour Packages\",\n      \"item\": \"https://www.mussaguidetanzania.com/packages.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Tanzania Wildlife Safaris (Serengeti & Ngorongoro)\",\n      \"item\": \"https://www.mussaguidetanzania.com/safari.html\"\n    }\n  ]\n}\n</script>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ItemList\",\n  \"name\": \"Tanzania Wildlife Safaris: Serengeti, Ngorongoro & Tarangire\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"4-Day Tanzania Wildlife Safari\",\n        \"description\": \"Tarangire, Lake Manyara, the Serengeti and Ngorongoro Crater in four days.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"7-Day Northern Circuit Safari\",\n        \"description\": \"More time in the Serengeti, a full Ngorongoro Crater day and Lake Natron.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Great Wildebeest Migration Safari\",\n        \"description\": \"Follow the migration herds across the Serengeti ecosystem by season.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 4,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Lake Manyara National Park Safari\",\n        \"description\": \"Tree-climbing lions, flamingos and the Rift Valley escarpment.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 5,\n      \"item\": {\n        \"@type\": \"TouristTrip\",\n        \"name\": \"Mikumi National Park Safari\",\n        \"description\": \"The accessible 'mini-Serengeti' with lions, elephants and giraffes.\",\n        \"touristType\": \"Adventure travellers\",\n        \"provider\": {\n          \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n        }\n      }\n    }\n  ]\n}\n</script>"
+   }
+  ],
+  "models": {
+@@ -1344,7 +1344,7 @@
+     "whatsapp_url": "https://wa.me/255749235394",
+     "whatsapp_label": "WhatsApp Mussa",
+     "facebook_url": "https://www.facebook.com/share/1CoySG7f4M/",
+-    "instagram_url": "https://www.instagram.com/msaroguidetanzania"
++    "instagram_url": "https://www.instagram.com/mussaguidetanzania"
+    },
+    {
+     "order": 1,
+@@ -1434,7 +1434,7 @@
+     "page": "faq",
+     "order": 0,
+     "question": "Is Mussa an independent guide or a travel agency?",
+-    "answer": "Mussa is a certified, independent local guide based in Arusha — not a large agency. When you book with Msaro Guide Tanzania, you deal directly with the guide leading your trip."
++    "answer": "Mussa is a certified, independent local guide based in Arusha — not a large agency. When you book with Mussa Guide Tanzania, you deal directly with the guide leading your trip."
+    },
+    {
+     "page": "faq",
+@@ -1789,7 +1789,7 @@
+  ],
+  "settings": {
+   "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.755460517469!2d36.7083!3d-3.3625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1837f10f9f98fdc7%3A0x8df7ab1b6e1c8a2d!2sMianzini%2C%20Arusha%2C%20Tanzania!5e0!3m2!1sen!2stz!4v1728390000000!5m2!1sen!2stz",
+-  "business_jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"TravelAgency\",\n  \"@id\": \"https://www.msaroguidetanzania.com/#business\",\n  \"name\": \"Msaro Guide Tanzania\",\n  \"alternateName\": \"Msaro Guide\",\n  \"description\": \"Certified local Kilimanjaro, Mount Meru and wildlife safari guide based in Arusha, Tanzania. Book directly with no middlemen.\",\n  \"image\": \"https://www.msaroguidetanzania.com/images/og-cover.jpg\",\n  \"logo\": \"https://www.msaroguidetanzania.com/images/logo.png\",\n  \"url\": \"https://www.msaroguidetanzania.com/\",\n  \"telephone\": \"+255749235394\",\n  \"email\": \"info@msaroguidetanzania.com\",\n  \"priceRange\": \"$$\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Mianzini\",\n    \"addressLocality\": \"Arusha\",\n    \"addressRegion\": \"Arusha\",\n    \"addressCountry\": \"TZ\"\n  },\n  \"openingHoursSpecification\": {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n      \"Monday\",\n      \"Tuesday\",\n      \"Wednesday\",\n      \"Thursday\",\n      \"Friday\",\n      \"Saturday\",\n      \"Sunday\"\n    ],\n    \"opens\": \"00:00\",\n    \"closes\": \"23:59\"\n  },\n  \"founder\": {\n    \"@type\": \"Person\",\n    \"name\": \"Mussa Paulo Mussa\",\n    \"jobTitle\": \"Certified Local Tour Guide\",\n    \"worksFor\": {\n      \"@id\": \"https://www.msaroguidetanzania.com/#business\"\n    }\n  },\n  \"areaServed\": [\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Mount Kilimanjaro\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Mount Meru\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Serengeti National Park\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Ngorongoro Crater\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Tarangire National Park\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Lake Manyara National Park\"\n    },\n    {\n      \"@type\": \"Country\",\n      \"name\": \"Tanzania\"\n    }\n  ],\n  \"knowsAbout\": [\n    \"Kilimanjaro trekking\",\n    \"Machame Route\",\n    \"Lemosho Route\",\n    \"Marangu Route\",\n    \"Mount Meru climbing\",\n    \"Tanzania wildlife safaris\",\n    \"Serengeti\",\n    \"Ngorongoro Crater\"\n  ],\n  \"sameAs\": [\n    \"https://www.facebook.com/share/1CoySG7f4M/\",\n    \"https://www.instagram.com/msaroguidetanzania\"\n  ]\n}",
++  "business_jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"TravelAgency\",\n  \"@id\": \"https://www.mussaguidetanzania.com/#business\",\n  \"name\": \"Mussa Guide Tanzania\",\n  \"alternateName\": \"Mussa Guide\",\n  \"description\": \"Certified local Kilimanjaro, Mount Meru and wildlife safari guide based in Arusha, Tanzania. Book directly with no middlemen.\",\n  \"image\": \"https://www.mussaguidetanzania.com/images/og-cover.jpg\",\n  \"logo\": \"https://www.mussaguidetanzania.com/images/logo.png\",\n  \"url\": \"https://www.mussaguidetanzania.com/\",\n  \"telephone\": \"+255749235394\",\n  \"email\": \"info@mussaguidetanzania.com\",\n  \"priceRange\": \"$$\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Mianzini\",\n    \"addressLocality\": \"Arusha\",\n    \"addressRegion\": \"Arusha\",\n    \"addressCountry\": \"TZ\"\n  },\n  \"openingHoursSpecification\": {\n    \"@type\": \"OpeningHoursSpecification\",\n    \"dayOfWeek\": [\n      \"Monday\",\n      \"Tuesday\",\n      \"Wednesday\",\n      \"Thursday\",\n      \"Friday\",\n      \"Saturday\",\n      \"Sunday\"\n    ],\n    \"opens\": \"00:00\",\n    \"closes\": \"23:59\"\n  },\n  \"founder\": {\n    \"@type\": \"Person\",\n    \"name\": \"Mussa Paulo Mussa\",\n    \"jobTitle\": \"Certified Local Tour Guide\",\n    \"worksFor\": {\n      \"@id\": \"https://www.mussaguidetanzania.com/#business\"\n    }\n  },\n  \"areaServed\": [\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Mount Kilimanjaro\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Mount Meru\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Serengeti National Park\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Ngorongoro Crater\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Tarangire National Park\"\n    },\n    {\n      \"@type\": \"Place\",\n      \"name\": \"Lake Manyara National Park\"\n    },\n    {\n      \"@type\": \"Country\",\n      \"name\": \"Tanzania\"\n    }\n  ],\n  \"knowsAbout\": [\n    \"Kilimanjaro trekking\",\n    \"Machame Route\",\n    \"Lemosho Route\",\n    \"Marangu Route\",\n    \"Mount Meru climbing\",\n    \"Tanzania wildlife safaris\",\n    \"Serengeti\",\n    \"Ngorongoro Crater\"\n  ],\n  \"sameAs\": [\n    \"https://www.facebook.com/share/1CoySG7f4M/\",\n    \"https://www.instagram.com/mussaguidetanzania\"\n  ]\n}",
+   "hero_typed_strings": "Climb Kilimanjaro via Machame or Lemosho\nSafari the Serengeti &amp; Ngorongoro Crater\nTrek Mount Meru &amp; Udzungwa\nBook directly &mdash; no middlemen",
+   "logo": {
+    "local": "logo.png"
+@@ -2715,7 +2715,7 @@
+        "number": "4",
+        "title": "Final Game Drive & Return Transfer",
+        "stats": "bi-signpost-split | Game Drive + Transfer\nbi-clock | Full Day\nbi-compass | Border Return",
+-       "body": "A final morning game drive before the transfer back across the border into Tanzania, where your Msaro Guide Tanzania team picks up the trip again for the journey back to Arusha or onward to your next destination."
++       "body": "A final morning game drive before the transfer back across the border into Tanzania, where your Mussa Guide Tanzania team picks up the trip again for the journey back to Arusha or onward to your next destination."
+       }
+      ]
+     },
+diff --git a/website/templates/website/base.html b/website/templates/website/base.html
+index 505f7a4..983a066 100644
+--- a/website/templates/website/base.html
++++ b/website/templates/website/base.html
+@@ -222,6 +222,38 @@ function googleTranslateElementInit() {
+   </div>
+ </footer>
+ 
++<!-- Customer details form shown before any WhatsApp chat opens -->
++<div class="modal fade" id="waLeadModal" tabindex="-1" aria-labelledby="waLeadTitle" aria-hidden="true">
++  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
++    <div class="modal-content">
++      <form id="waLeadForm" novalidate>
++        <div class="modal-header">
++          <h5 class="modal-title" id="waLeadTitle"><i class="fa-brands fa-whatsapp text-success me-2"></i>Tell us about you first</h5>
++          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
++        </div>
++        <div class="modal-body">
++          <p class="text-muted small mb-3">Fill in your details and we will open WhatsApp with your message ready to send.</p>
++          <div class="row g-3">
++            <div class="col-md-6"><label class="form-label small text-muted" for="wl-name">Full name *</label><input class="form-control" id="wl-name" type="text" required autocomplete="name"></div>
++            <div class="col-md-6"><label class="form-label small text-muted" for="wl-phone">Phone / WhatsApp *</label><input class="form-control" id="wl-phone" type="tel" required autocomplete="tel" placeholder="+255 ..."></div>
++            <div class="col-md-6"><label class="form-label small text-muted" for="wl-email">Email</label><input class="form-control" id="wl-email" type="email" autocomplete="email"></div>
++            <div class="col-md-6"><label class="form-label small text-muted" for="wl-country">Nationality / Country</label><input class="form-control" id="wl-country" type="text" autocomplete="country-name"></div>
++            <div class="col-12"><label class="form-label small text-muted" for="wl-trip">Trip you are interested in</label><select class="form-control" id="wl-trip"><option value="">Not sure yet</option></select></div>
++            <div class="col-md-6"><label class="form-label small text-muted" for="wl-dates">Preferred start date</label><input class="form-control" id="wl-dates" type="text" placeholder="e.g. 15 January 2027"></div>
++            <div class="col-md-6"><label class="form-label small text-muted" for="wl-people">Number of people</label><input class="form-control" id="wl-people" type="number" min="1"></div>
++            <div class="col-12"><label class="form-label small text-muted" for="wl-message">Your message</label><textarea class="form-control" id="wl-message" rows="3"></textarea></div>
++          </div>
++          <div class="text-danger small mt-3 d-none" id="waLeadError"></div>
++        </div>
++        <div class="modal-footer">
++          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
++          <button type="submit" class="btn btn-coral"><i class="fa-brands fa-whatsapp me-2"></i>Continue to WhatsApp</button>
++        </div>
++      </form>
++    </div>
++  </div>
++</div>
++
+ <div class="wa-float-wrap" id="waFloatWrap">
+   <div class="wa-menu" id="waMenu">
+     <span class="wa-menu-title">{{ site.whatsapp_menu_title }}</span>
+diff --git a/website/views.py b/website/views.py
+index bcb6bfe..43da562 100644
+--- a/website/views.py
++++ b/website/views.py
+@@ -70,6 +70,7 @@ def page(request, page="home"):
+             "pembaWhatsApp": site.pemba_whatsapp_number,
+             "whatsApp": site.whatsapp_number,
+             "pembaTrips": list(TripOption.objects.filter(group__icontains="pemba").values_list("label", flat=True)),
++            "trips": list(TripOption.objects.values_list("label", flat=True)),
+         },
+     }
+ 
