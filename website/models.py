@@ -92,8 +92,8 @@ class SiteSettings(models.Model):
     whatsapp_display = models.CharField("WhatsApp (as shown)", max_length=40, default="+255 749 235 394")
     whatsapp_number = models.CharField("WhatsApp number", max_length=20, default="255749235394",
                                        help_text="Digits only with country code, no + (used in wa.me links).")
-    whatsapp2_display = models.CharField("Second WhatsApp (as shown)", max_length=40, blank=True, default="0795 852 413")
-    whatsapp2_number = models.CharField("Second WhatsApp number", max_length=20, blank=True, default="255795852413")
+    whatsapp2_display = models.CharField("Second WhatsApp (as shown)", max_length=40, blank=True, default="")
+    whatsapp2_number = models.CharField("Second WhatsApp number", max_length=20, blank=True, default="")
     whatsapp_message = models.CharField("Floating WhatsApp button message", max_length=300,
                                         default="Hello Mussa Guide Tanzania, I'd like to know more about your tours.")
     whatsapp_menu_title = models.CharField("Floating WhatsApp menu title", max_length=120,

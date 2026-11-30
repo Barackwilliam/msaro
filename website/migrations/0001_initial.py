@@ -1052,7 +1052,7 @@ class Migration(migrations.Migration):
                     "whatsapp2_display",
                     models.CharField(
                         blank=True,
-                        default="0795 852 413",
+                        default="",
                         max_length=40,
                         verbose_name="Second WhatsApp (as shown)",
                     ),
@@ -1061,7 +1061,7 @@ class Migration(migrations.Migration):
                     "whatsapp2_number",
                     models.CharField(
                         blank=True,
-                        default="255795852413",
+                        default="",
                         max_length=20,
                         verbose_name="Second WhatsApp number",
                     ),

@@ -329,14 +329,20 @@ function googleTranslateElementInit() {
   </div>
 </div>
 
+{% if site.whatsapp2_number %}
 <div class="wa-float-wrap" id="waFloatWrap">
   <div class="wa-menu" id="waMenu">
     <span class="wa-menu-title">{{ site.whatsapp_menu_title }}</span>
     <a href="{{ site.whatsapp_link_with_message }}" target="_blank" class="wa-menu-item"><i class="fa-brands fa-whatsapp"></i><span>{{ site.whatsapp_display }}</span></a>
-    {% if site.whatsapp2_number %}<a href="{{ site.whatsapp2_link_with_message }}" target="_blank" class="wa-menu-item"><i class="fa-brands fa-whatsapp"></i><span>{{ site.whatsapp2_display }}</span></a>{% endif %}
+    <a href="{{ site.whatsapp2_link_with_message }}" target="_blank" class="wa-menu-item"><i class="fa-brands fa-whatsapp"></i><span>{{ site.whatsapp2_display }}</span></a>
   </div>
   <button type="button" class="wa-float" id="waFloatBtn" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
 </div>
+{% else %}
+<div class="wa-float-wrap" id="waFloatWrap">
+  <a href="{{ site.whatsapp_link_with_message }}" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+{% endif %}
 <button class="to-top" id="toTopBtn" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
